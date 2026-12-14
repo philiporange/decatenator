@@ -147,7 +147,3 @@ The package also exposes `__version__` (a string).
 - **`decat: error: Unterminated code block for <path> (began line <n>)`** - a file heading was followed by an opening fence but no closing line consisting of exactly three backticks was found. Check that the closing fence has no language tag and no leading indentation. The exit status is non-zero (argparse error).
 - **A section produced no file** - the heading did not match the rule: it must be level 2 or 3 and contain a single path token with no spaces.
 - **A fenced file contains more than expected, or is cut short** - a nested fence line that is exactly three backticks ends the block early; opening fences with a language tag do not.
-
-## Known issues
-
-- `README.md` refers to the package as `decat` (`from decat import ...`, `src/decat/`), but the code is in `src/decatenator/`; import from `decatenator`.

@@ -23,8 +23,8 @@ to real files.
 ## Quick start
 
 ```bash
-pip install decat
-````
+pip install decatenator
+```
 
 ### CLI
 
@@ -44,19 +44,18 @@ decat --version
 
 ### Example – fenced
 
-````
+````markdown
 ### src/hello.py
 ```python
 print("Hello, world!")
-````
-
+```
 ````
 
 Running `decat readme.md` generates `src/hello.py` containing:
 
 ```python
 print("Hello, world!")
-````
+```
 
 ### Example – unfenced
 
@@ -74,7 +73,7 @@ echo "building"
 
 ```python
 from pathlib import Path
-from decat import extract_files, write_files
+from decatenator import extract_files, write_files
 
 with open("notes.md", "r", encoding="utf-8") as f:
     lines = f.readlines()
@@ -93,8 +92,8 @@ write_files(pairs, Path("out"))         # creates ./out/...
   * if the next non-blank line matches `^```.*$`, capture until a bare \`\`\`;
     otherwise capture until the next valid heading.
 * Raises `SyntaxError` if a fenced block is unterminated.
-* All IO logic is isolated in `src/decat/_core.py`; CLI lives in
-  `src/decat/cli.py`.
+* All IO logic is isolated in `src/decatenator/_core.py`; CLI lives in
+  `src/decatenator/cli.py`.
 
 ---
 
@@ -103,10 +102,13 @@ write_files(pairs, Path("out"))         # creates ./out/...
 ```
 ./
 │   README.md
+│   USAGE.md
 │   pyproject.toml
 │   MANIFEST.in
+├── scripts/
+│   └── build.sh
 ├── src/
-│   └── decat/
+│   └── decatenator/
 │       ├── _core.py
 │       ├── cli.py
 │       └── __init__.py
